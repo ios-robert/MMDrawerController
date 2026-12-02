@@ -1,0 +1,348 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		294A1D1B17199537005BF6B1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 294A1D1917199537005BF6B1 /* InfoPlist.strings */; };
+		29971C901AB09A9F00D84C7B /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 29971C8F1AB09A9F00D84C7B /* LaunchScreen.xib */; };
+		5A3000000000000000000003 /* MMDrawerController in Frameworks */ = {isa = PBXBuildFile; productRef = 5A3000000000000000000002 /* MMDrawerController */; };
+		5A2000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000001 /* AppDelegate.swift */; };
+		5A2000000000000000000002 /* ExampleDrawerVisualStateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000002 /* ExampleDrawerVisualStateManager.swift */; };
+		5A2000000000000000000004 /* ExampleCenterTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000004 /* ExampleCenterTableViewController.swift */; };
+		5A2000000000000000000005 /* ExampleSideDrawerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000005 /* ExampleSideDrawerViewController.swift */; };
+		5A2000000000000000000006 /* ExampleLeftSideDrawerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000006 /* ExampleLeftSideDrawerViewController.swift */; };
+		5A2000000000000000000007 /* ExampleRightSideDrawerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000007 /* ExampleRightSideDrawerViewController.swift */; };
+		5A2000000000000000000008 /* ExampleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000008 /* ExampleViewController.swift */; };
+		5A2000000000000000000009 /* NavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1000000000000000000009 /* NavigationController.swift */; };
+		5A200000000000000000000A /* TableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A100000000000000000000A /* TableViewCell.swift */; };
+		5A200000000000000000000B /* SideDrawerTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A100000000000000000000B /* SideDrawerTableViewCell.swift */; };
+		5A200000000000000000000C /* CenterTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A100000000000000000000C /* CenterTableViewCell.swift */; };
+		5A200000000000000000000D /* SideDrawerSectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A100000000000000000000D /* SideDrawerSectionHeaderView.swift */; };
+		5A200000000000000000000E /* ScreenshotScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A100000000000000000000E /* ScreenshotScenario.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		294A1D0D17199537005BF6B1 /* MMDrawerControllerKitchenSink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MMDrawerControllerKitchenSink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		294A1D1817199537005BF6B1 /* MMDrawerControllerKitchenSink-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MMDrawerControllerKitchenSink-Info.plist"; sourceTree = "<group>"; };
+		294A1D1A17199537005BF6B1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		29971C8F1AB09A9F00D84C7B /* LaunchScreen.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LaunchScreen.xib; sourceTree = "<group>"; };
+		5A1000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5A1000000000000000000002 /* ExampleDrawerVisualStateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleDrawerVisualStateManager.swift; sourceTree = "<group>"; };
+		5A1000000000000000000004 /* ExampleCenterTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleCenterTableViewController.swift; sourceTree = "<group>"; };
+		5A1000000000000000000005 /* ExampleSideDrawerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleSideDrawerViewController.swift; sourceTree = "<group>"; };
+		5A1000000000000000000006 /* ExampleLeftSideDrawerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleLeftSideDrawerViewController.swift; sourceTree = "<group>"; };
+		5A1000000000000000000007 /* ExampleRightSideDrawerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleRightSideDrawerViewController.swift; sourceTree = "<group>"; };
+		5A1000000000000000000008 /* ExampleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleViewController.swift; sourceTree = "<group>"; };
+		5A1000000000000000000009 /* NavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationController.swift; sourceTree = "<group>"; };
+		5A100000000000000000000A /* TableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewCell.swift; sourceTree = "<group>"; };
+		5A100000000000000000000B /* SideDrawerTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideDrawerTableViewCell.swift; sourceTree = "<group>"; };
+		5A100000000000000000000C /* CenterTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenterTableViewCell.swift; sourceTree = "<group>"; };
+		5A100000000000000000000D /* SideDrawerSectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideDrawerSectionHeaderView.swift; sourceTree = "<group>"; };
+		5A100000000000000000000E /* ScreenshotScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotScenario.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		294A1D0A17199537005BF6B1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A3000000000000000000003 /* MMDrawerController in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		294A1D0417199537005BF6B1 = {
+			isa = PBXGroup;
+			children = (
+				294A1D1617199537005BF6B1 /* ExampleFiles */,
+				294A1D0E17199537005BF6B1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		294A1D0E17199537005BF6B1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				294A1D0D17199537005BF6B1 /* MMDrawerControllerKitchenSink.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		294A1D1617199537005BF6B1 /* ExampleFiles */ = {
+			isa = PBXGroup;
+			children = (
+				5A1000000000000000000001 /* AppDelegate.swift */,
+				2961190E173845FD00CD4063 /* VisualStateManager */,
+				2961190D173845EF00CD4063 /* CustomViews */,
+				2961190C173845E000CD4063 /* ViewControllers */,
+				2961190B173845D100CD4063 /* TableViewHelpers */,
+				294A1D1717199537005BF6B1 /* Supporting Files */,
+			);
+			path = ExampleFiles;
+			sourceTree = "<group>";
+		};
+		294A1D1717199537005BF6B1 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				294A1D1817199537005BF6B1 /* MMDrawerControllerKitchenSink-Info.plist */,
+				294A1D1917199537005BF6B1 /* InfoPlist.strings */,
+				29971C8F1AB09A9F00D84C7B /* LaunchScreen.xib */,
+				5A100000000000000000000E /* ScreenshotScenario.swift */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		2961190B173845D100CD4063 /* TableViewHelpers */ = {
+			isa = PBXGroup;
+			children = (
+				5A100000000000000000000A /* TableViewCell.swift */,
+				5A100000000000000000000B /* SideDrawerTableViewCell.swift */,
+				5A100000000000000000000C /* CenterTableViewCell.swift */,
+				5A100000000000000000000D /* SideDrawerSectionHeaderView.swift */,
+			);
+			name = TableViewHelpers;
+			sourceTree = "<group>";
+		};
+		2961190C173845E000CD4063 /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+				5A1000000000000000000004 /* ExampleCenterTableViewController.swift */,
+				5A1000000000000000000005 /* ExampleSideDrawerViewController.swift */,
+				5A1000000000000000000006 /* ExampleLeftSideDrawerViewController.swift */,
+				5A1000000000000000000007 /* ExampleRightSideDrawerViewController.swift */,
+				5A1000000000000000000008 /* ExampleViewController.swift */,
+				5A1000000000000000000009 /* NavigationController.swift */,
+			);
+			name = ViewControllers;
+			sourceTree = "<group>";
+		};
+		2961190D173845EF00CD4063 /* CustomViews */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = CustomViews;
+			sourceTree = "<group>";
+		};
+		2961190E173845FD00CD4063 /* VisualStateManager */ = {
+			isa = PBXGroup;
+			children = (
+				5A1000000000000000000002 /* ExampleDrawerVisualStateManager.swift */,
+			);
+			name = VisualStateManager;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		294A1D0C17199537005BF6B1 /* MMDrawerControllerKitchenSink */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 294A1D2A17199537005BF6B1 /* Build configuration list for PBXNativeTarget "MMDrawerControllerKitchenSink" */;
+			buildPhases = (
+				294A1D0917199537005BF6B1 /* Sources */,
+				294A1D0A17199537005BF6B1 /* Frameworks */,
+				294A1D0B17199537005BF6B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MMDrawerControllerKitchenSink;
+			packageProductDependencies = (
+				5A3000000000000000000002 /* MMDrawerController */,
+			);
+			productName = MMSideDrawerContainerViewController;
+			productReference = 294A1D0D17199537005BF6B1 /* MMDrawerControllerKitchenSink.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		294A1D0517199537005BF6B1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				ORGANIZATIONNAME = "Robert Hoang";
+			};
+			buildConfigurationList = 294A1D0817199537005BF6B1 /* Build configuration list for PBXProject "MMDrawerControllerKitchenSink" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 294A1D0417199537005BF6B1;
+			packageReferences = (
+				5A3000000000000000000001 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = 294A1D0E17199537005BF6B1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				294A1D0C17199537005BF6B1 /* MMDrawerControllerKitchenSink */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		294A1D0B17199537005BF6B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				294A1D1B17199537005BF6B1 /* InfoPlist.strings in Resources */,
+				29971C901AB09A9F00D84C7B /* LaunchScreen.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		294A1D0917199537005BF6B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A2000000000000000000001 /* AppDelegate.swift in Sources */,
+				5A2000000000000000000002 /* ExampleDrawerVisualStateManager.swift in Sources */,
+				5A2000000000000000000004 /* ExampleCenterTableViewController.swift in Sources */,
+				5A2000000000000000000005 /* ExampleSideDrawerViewController.swift in Sources */,
+				5A2000000000000000000006 /* ExampleLeftSideDrawerViewController.swift in Sources */,
+				5A2000000000000000000007 /* ExampleRightSideDrawerViewController.swift in Sources */,
+				5A2000000000000000000008 /* ExampleViewController.swift in Sources */,
+				5A2000000000000000000009 /* NavigationController.swift in Sources */,
+				5A200000000000000000000A /* TableViewCell.swift in Sources */,
+				5A200000000000000000000B /* SideDrawerTableViewCell.swift in Sources */,
+				5A200000000000000000000C /* CenterTableViewCell.swift in Sources */,
+				5A200000000000000000000D /* SideDrawerSectionHeaderView.swift in Sources */,
+				5A200000000000000000000E /* ScreenshotScenario.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		294A1D1917199537005BF6B1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				294A1D1A17199537005BF6B1 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		294A1D2817199537005BF6B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		294A1D2917199537005BF6B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		294A1D2B17199537005BF6B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ExampleFiles/MMDrawerControllerKitchenSink-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.roberthoang.MMDrawerControllerKitchenSink;
+				PRODUCT_NAME = MMDrawerControllerKitchenSink;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		294A1D2C17199537005BF6B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ExampleFiles/MMDrawerControllerKitchenSink-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.roberthoang.MMDrawerControllerKitchenSink;
+				PRODUCT_NAME = MMDrawerControllerKitchenSink;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		294A1D0817199537005BF6B1 /* Build configuration list for PBXProject "MMDrawerControllerKitchenSink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				294A1D2817199537005BF6B1 /* Debug */,
+				294A1D2917199537005BF6B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		294A1D2A17199537005BF6B1 /* Build configuration list for PBXNativeTarget "MMDrawerControllerKitchenSink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				294A1D2B17199537005BF6B1 /* Debug */,
+				294A1D2C17199537005BF6B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A3000000000000000000001 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5A3000000000000000000002 /* MMDrawerController */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MMDrawerController;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 294A1D0517199537005BF6B1 /* Project object */;
+}

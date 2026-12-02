@@ -1,0 +1,216 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -module-name MMDrawerController
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc(MMDrawerBarButtonItem) @_Concurrency::MainActor @preconcurrency open class MMDrawerBarButtonItem : UIKit::UIBarButtonItem {
+  @objc(initWithTarget:action:) @_Concurrency::MainActor @preconcurrency public init!(target: Any!, action: ObjectiveC::Selector!)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init()
+  @_Concurrency::MainActor @preconcurrency @objc required convenience dynamic public init?(coder: Foundation::NSCoder)
+  @available(*, deprecated, message: "Use tintColor instead")
+  @objc(menuButtonColorForState:) @_Concurrency::MainActor @preconcurrency open func menuButtonColor(for state: UIKit::UIControl.UIKit::State) -> UIKit::UIColor!
+  @available(*, deprecated, message: "Use tintColor instead")
+  @objc(setMenuButtonColor:forState:) @_Concurrency::MainActor @preconcurrency open func setMenuButtonColor(_ color: UIKit::UIColor!, for state: UIKit::UIControl.UIKit::State)
+  @available(*, deprecated, message: "Shadow is no longer supported")
+  @objc(shadowColorForState:) @_Concurrency::MainActor @preconcurrency open func shadowColor(for state: UIKit::UIControl.UIKit::State) -> UIKit::UIColor!
+  @available(*, deprecated, message: "Shadow is no longer supported")
+  @objc(setShadowColor:forState:) @_Concurrency::MainActor @preconcurrency open func setShadowColor(_ color: UIKit::UIColor!, for state: UIKit::UIControl.UIKit::State)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(MMDrawerController) @_Concurrency::MainActor @preconcurrency open class MMDrawerController : UIKit::UIViewController {
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var centerViewController: UIKit::UIViewController! {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var leftDrawerViewController: UIKit::UIViewController! {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var rightDrawerViewController: UIKit::UIViewController! {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var maximumLeftDrawerWidth: CoreFoundation::CGFloat {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var maximumRightDrawerWidth: CoreFoundation::CGFloat {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var visibleLeftDrawerWidth: CoreFoundation::CGFloat {
+    @objc get
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var visibleRightDrawerWidth: CoreFoundation::CGFloat {
+    @objc get
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var animationVelocity: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var shouldStretchDrawer: Swift::Bool
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var openSide: MMDrawerController::MMDrawerSide {
+    @objc get
+  }
+  @_Concurrency::MainActor @preconcurrency open var openDrawerGestureModeMask: MMDrawerController::MMOpenDrawerGestureMode
+  @_Concurrency::MainActor @preconcurrency open var closeDrawerGestureModeMask: MMDrawerController::MMCloseDrawerGestureMode
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var centerHiddenInteractionMode: MMDrawerController::MMDrawerOpenCenterInteractionMode {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var showsShadow: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var shadowRadius: CoreFoundation::CGFloat {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var shadowOpacity: CoreFoundation::CGFloat {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var shadowOffset: CoreFoundation::CGSize {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var shadowColor: UIKit::UIColor! {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var showsStatusBarBackgroundView: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var statusBarViewBackgroundColor: UIKit::UIColor! {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var bezelPanningCenterViewRange: CoreFoundation::CGFloat
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var panVelocityXAnimationThreshold: CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc(initWithCenterViewController:leftDrawerViewController:rightDrawerViewController:) @_Concurrency::MainActor @preconcurrency convenience public init!(center centerViewController: UIKit::UIViewController!, leftDrawerViewController: UIKit::UIViewController!, rightDrawerViewController: UIKit::UIViewController!)
+  @objc(initWithCenterViewController:leftDrawerViewController:) @_Concurrency::MainActor @preconcurrency convenience public init!(center centerViewController: UIKit::UIViewController!, leftDrawerViewController: UIKit::UIViewController!)
+  @objc(initWithCenterViewController:rightDrawerViewController:) @_Concurrency::MainActor @preconcurrency convenience public init!(center centerViewController: UIKit::UIViewController!, rightDrawerViewController: UIKit::UIViewController!)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func encodeRestorableState(with coder: Foundation::NSCoder)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func decodeRestorableState(with coder: Foundation::NSCoder)
+  @objc(toggleDrawerSide:animated:completion:) @_Concurrency::MainActor @preconcurrency open func toggle(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(closeDrawerAnimated:completion:) @_Concurrency::MainActor @preconcurrency open func closeDrawer(animated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(openDrawerSide:animated:completion:) @_Concurrency::MainActor @preconcurrency open func open(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(closeDrawerAnimated:velocity:animationOptions:completion:) @_Concurrency::MainActor @preconcurrency open func closeDrawer(animated: Swift::Bool, velocity: CoreFoundation::CGFloat, animationOptions options: UIKit::UIView.UIKit::AnimationOptions = [], completion: (@Sendable (Swift::Bool) -> Swift::Void)!)
+  @objc(openDrawerSide:animated:velocity:animationOptions:completion:) @_Concurrency::MainActor @preconcurrency open func open(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool, velocity: CoreFoundation::CGFloat, animationOptions options: UIKit::UIView.UIKit::AnimationOptions = [], completion: (@Sendable (Swift::Bool) -> Swift::Void)!)
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func toggle(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func closeDrawer(animated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func open(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func closeDrawer(animated: Swift::Bool, velocity: CoreFoundation::CGFloat, animationOptions options: UIKit::UIView.UIKit::AnimationOptions = []) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func open(_ drawerSide: MMDrawerController::MMDrawerSide, animated: Swift::Bool, velocity: CoreFoundation::CGFloat, animationOptions options: UIKit::UIView.UIKit::AnimationOptions = []) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func setCenterView(_ centerViewController: UIKit::UIViewController!, withCloseAnimation closeAnimated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func setCenterView(_ newCenterViewController: UIKit::UIViewController!, withFullCloseAnimation fullCloseAnimated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func setMaximumLeftDrawerWidth(_ width: CoreFoundation::CGFloat, animated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func setMaximumRightDrawerWidth(_ width: CoreFoundation::CGFloat, animated: Swift::Bool) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func bouncePreview(for drawerSide: MMDrawerController::MMDrawerSide) async -> Swift::Bool
+  @nonobjc @_Concurrency::MainActor @preconcurrency open func bouncePreview(for drawerSide: MMDrawerController::MMDrawerSide, distance: CoreFoundation::CGFloat) async -> Swift::Bool
+  @objc(setCenterViewController:withCloseAnimation:completion:) @_Concurrency::MainActor @preconcurrency open func setCenterView(_ centerViewController: UIKit::UIViewController!, withCloseAnimation closeAnimated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(setCenterViewController:withFullCloseAnimation:completion:) @_Concurrency::MainActor @preconcurrency open func setCenterView(_ newCenterViewController: UIKit::UIViewController!, withFullCloseAnimation fullCloseAnimated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(setMaximumLeftDrawerWidth:animated:completion:) @_Concurrency::MainActor @preconcurrency open func setMaximumLeftDrawerWidth(_ width: CoreFoundation::CGFloat, animated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(setMaximumRightDrawerWidth:animated:completion:) @_Concurrency::MainActor @preconcurrency open func setMaximumRightDrawerWidth(_ width: CoreFoundation::CGFloat, animated: Swift::Bool, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(bouncePreviewForDrawerSide:completion:) @_Concurrency::MainActor @preconcurrency open func bouncePreview(for drawerSide: MMDrawerController::MMDrawerSide, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc(bouncePreviewForDrawerSide:distance:completion:) @_Concurrency::MainActor @preconcurrency open func bouncePreview(for drawerSide: MMDrawerController::MMDrawerSide, distance: CoreFoundation::CGFloat, completion: ((Swift::Bool) -> Swift::Void)!)
+  @objc @_Concurrency::MainActor @preconcurrency open func setDrawerVisualStateBlock(_ drawerVisualStateBlock: ((MMDrawerController::MMDrawerController?, MMDrawerController::MMDrawerSide, CoreFoundation::CGFloat) -> Swift::Void)!)
+  @objc @_Concurrency::MainActor @preconcurrency open func setGestureCompletionBlock(_ gestureCompletionBlock: ((MMDrawerController::MMDrawerController?, UIKit::UIGestureRecognizer?) -> Swift::Void)!)
+  @objc(setGestureShouldRecognizeTouchBlock:) @_Concurrency::MainActor @preconcurrency open func setGestureShouldRecognizeTouch(_ gestureShouldRecognizeTouchBlock: ((MMDrawerController::MMDrawerController?, UIKit::UIGestureRecognizer?, UIKit::UITouch?) -> Swift::Bool)!)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open var shouldAutomaticallyForwardAppearanceMethods: Swift::Bool {
+    @objc get
+  }
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewWillAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewDidAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewWillDisappear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewDidDisappear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewWillTransition(to size: CoreFoundation::CGSize, with coordinator: any UIKit::UIViewControllerTransitionCoordinator)
+  @_Concurrency::MainActor @preconcurrency open func prepareDrawerForSizeTransition(to size: CoreFoundation::CGSize)
+  @_Concurrency::MainActor @preconcurrency open func animateDrawerAlongsideSizeTransition(to size: CoreFoundation::CGSize)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open var childForStatusBarStyle: UIKit::UIViewController? {
+    @objc get
+  }
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open var childForStatusBarHidden: UIKit::UIViewController? {
+    @objc get
+  }
+  @objc @_Concurrency::MainActor @preconcurrency open func tapGestureCallback(_ tapGesture: UIKit::UITapGestureRecognizer!)
+  @objc @_Concurrency::MainActor @preconcurrency open func panGestureCallback(_ panGesture: UIKit::UIPanGestureRecognizer!)
+  @objc(gestureRecognizer:shouldReceiveTouch:) @_Concurrency::MainActor @preconcurrency open func gestureRecognizer(_ gestureRecognizer: UIKit::UIGestureRecognizer!, shouldReceive touch: UIKit::UITouch!) -> Swift::Bool
+  @objc(prepareToPresentDrawer:animated:) @_Concurrency::MainActor @preconcurrency open func prepare(toPresentDrawer drawer: MMDrawerController::MMDrawerSide, animated: Swift::Bool)
+  @objc deinit
+}
+@objc public enum MMDrawerSide : Swift::Int {
+  case none = 0
+  case left = 1
+  case right = 2
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct MMOpenDrawerGestureMode : Swift::OptionSet {
+  public let rawValue: Swift::Int
+  public init(rawValue: Swift::Int)
+  public static let panningNavigationBar: MMDrawerController::MMOpenDrawerGestureMode
+  public static let panningCenterView: MMDrawerController::MMOpenDrawerGestureMode
+  public static let bezelPanningCenterView: MMDrawerController::MMOpenDrawerGestureMode
+  public static let custom: MMDrawerController::MMOpenDrawerGestureMode
+  public static let all: MMDrawerController::MMOpenDrawerGestureMode
+  public typealias ArrayLiteralElement = MMDrawerController::MMOpenDrawerGestureMode
+  public typealias Element = MMDrawerController::MMOpenDrawerGestureMode
+  public typealias RawValue = Swift::Int
+}
+public struct MMCloseDrawerGestureMode : Swift::OptionSet {
+  public let rawValue: Swift::Int
+  public init(rawValue: Swift::Int)
+  public static let panningNavigationBar: MMDrawerController::MMCloseDrawerGestureMode
+  public static let panningCenterView: MMDrawerController::MMCloseDrawerGestureMode
+  public static let bezelPanningCenterView: MMDrawerController::MMCloseDrawerGestureMode
+  public static let tapNavigationBar: MMDrawerController::MMCloseDrawerGestureMode
+  public static let tapCenterView: MMDrawerController::MMCloseDrawerGestureMode
+  public static let panningDrawerView: MMDrawerController::MMCloseDrawerGestureMode
+  public static let custom: MMDrawerController::MMCloseDrawerGestureMode
+  public static let all: MMDrawerController::MMCloseDrawerGestureMode
+  public typealias ArrayLiteralElement = MMDrawerController::MMCloseDrawerGestureMode
+  public typealias Element = MMDrawerController::MMCloseDrawerGestureMode
+  public typealias RawValue = Swift::Int
+}
+@objc public enum MMDrawerOpenCenterInteractionMode : Swift::Int {
+  case none = 0
+  case full = 1
+  case navigationBarOnly = 2
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public typealias MMDrawerControllerDrawerVisualStateBlock = (MMDrawerController::MMDrawerController?, MMDrawerController::MMDrawerSide, CoreFoundation::CGFloat) -> Swift::Void
+@_inheritsConvenienceInitializers @objc(MMDrawerVisualState) open class MMDrawerVisualState : ObjectiveC::NSObject {
+  @objc(slideAndScaleVisualStateBlock) open class func slideAndScaleBlock() -> MMDrawerController::MMDrawerControllerDrawerVisualStateBlock!
+  @objc open class func slideVisualStateBlock() -> MMDrawerController::MMDrawerControllerDrawerVisualStateBlock!
+  @objc open class func swingingDoorVisualStateBlock() -> MMDrawerController::MMDrawerControllerDrawerVisualStateBlock!
+  @objc open class func parallaxVisualStateBlock(withParallaxFactor parallaxFactor: CoreFoundation::CGFloat) -> MMDrawerController::MMDrawerControllerDrawerVisualStateBlock!
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension UIKit::UIViewController {
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var mm_drawerController: MMDrawerController::MMDrawerController! {
+    @objc get
+  }
+  @objc @_Concurrency::MainActor @preconcurrency dynamic open var mm_visibleDrawerFrame: CoreFoundation::CGRect {
+    @objc get
+  }
+}
+extension MMDrawerController::MMDrawerSide : Swift::Equatable {}
+extension MMDrawerController::MMDrawerSide : Swift::Hashable {}
+extension MMDrawerController::MMDrawerSide : Swift::RawRepresentable {}
+extension MMDrawerController::MMDrawerOpenCenterInteractionMode : Swift::Equatable {}
+extension MMDrawerController::MMDrawerOpenCenterInteractionMode : Swift::Hashable {}
+extension MMDrawerController::MMDrawerOpenCenterInteractionMode : Swift::RawRepresentable {}
