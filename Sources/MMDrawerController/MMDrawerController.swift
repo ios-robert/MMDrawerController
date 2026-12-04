@@ -164,16 +164,37 @@ open class MMDrawerController: UIViewController {
         set {
             guard newValue != _showsStatusBarBackgroundView else { return }
             _showsStatusBarBackgroundView = newValue
-            var frame = childControllerContainerView.frame
-            if newValue {
-                frame.origin.y = MMDrawerDefaults.statusBarHeight
-                frame.size.height = view.bounds.height - MMDrawerDefaults.statusBarHeight
-            } else {
-                frame.origin.y = 0
-                frame.size.height = view.bounds.height
-            }
-            childControllerContainerView.frame = frame
+            layoutStatusBarBackground()
             dummyStatusBarView.isHidden = !newValue
+        }
+    }
+
+    /// Height of the status bar area: the top status bar of the window scene, else the top safe area inset,
+    /// else `MMDrawerDefaults.fallbackStatusBarHeight`.
+    var statusBarBackgroundHeight: CGFloat {
+        if let statusBarFrame = view.window?.windowScene?.statusBarManager?.statusBarFrame,
+           statusBarFrame.height > 0,
+           statusBarFrame.width >= statusBarFrame.height {
+            return statusBarFrame.height
+        }
+        let topInset = view.safeAreaInsets.top
+        return topInset > 0 ? topInset : MMDrawerDefaults.fallbackStatusBarHeight
+    }
+
+    /// Space that the status bar background view takes at the top of the child content.
+    var statusBarBackgroundInset: CGFloat {
+        _showsStatusBarBackgroundView ? statusBarBackgroundHeight : 0
+    }
+
+    /// Places the child container below the status bar background view, or at the top when it is hidden.
+    func layoutStatusBarBackground() {
+        let inset = statusBarBackgroundInset
+        var frame = childControllerContainerView.frame
+        frame.origin.y = inset
+        frame.size.height = view.bounds.height - inset
+        childControllerContainerView.frame = frame
+        if let statusBarView = _dummyStatusBarView {
+            statusBarView.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: statusBarBackgroundHeight)
         }
     }
 
@@ -756,6 +777,14 @@ open class MMDrawerController: UIViewController {
         setupGestureRecognizers()
     }
 
+    /// Keeps the status bar background view as tall as the status bar area. Overrides must call super.
+    open override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        if _showsStatusBarBackgroundView {
+            layoutStatusBarBackground()
+        }
+    }
+
     open override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         centerViewController?.beginAppearanceTransition(true, animated: animated)
@@ -805,21 +834,74 @@ open class MMDrawerController: UIViewController {
         sizeTransitionDuration = coordinator.transitionDuration
         coordinator.animate(alongsideTransition: { _ in
             self.animateDrawerAlongsideSizeTransition(to: size)
+            self.applyMaximumDrawerWidths(for: size)
+            self.layoutDrawerFrames(for: size)
         }, completion: nil)
     }
 
-        /// Cancels a pan in progress and resets the visual state of the open drawer. Overrides must call super.
+    /// Applies the widths that `maximumDrawerWidth(for:containerSize:)` returns for a container size.
+    func applyMaximumDrawerWidths(for size: CGSize) {
+        for side in [MMDrawerSide.left, .right] where sideDrawerViewController(for: side) != nil {
+            let currentWidth = side == .left ? _maximumLeftDrawerWidth : _maximumRightDrawerWidth
+            guard let width = maximumDrawerWidth(for: side, containerSize: size),
+                  width > 0,
+                  width != currentWidth else { continue }
+            setMaximumDrawerWidth(width, for: side, animated: false, completion: nil)
+        }
+    }
+
+    /// Sets the center container frame for the open side and the drawer frames, for a drawer controller view size.
+    /// While a drawer animates, the animation sets the final frames, so this method does nothing.
+    func layoutDrawerFrames(for size: CGSize) {
+        guard !isAnimatingDrawer else { return }
+        let viewBounds = CGRect(origin: .zero, size: size)
+        if let container = centerContainerView {
+            var centerFrame = CGRect(x: 0, y: 0, width: size.width, height: size.height - statusBarBackgroundInset)
+            switch openSide {
+            case .left: centerFrame.origin.x = maximumLeftDrawerWidth
+            case .right: centerFrame.origin.x = -maximumRightDrawerWidth
+            default: break
+            }
+            container.frame = centerFrame
+        }
+        for side in [MMDrawerSide.left, .right] {
+            sideDrawerViewController(for: side)?.view.frame = visibleDrawerFrame(for: side, viewBounds: viewBounds)
+        }
+    }
+
+    /// Frame of the drawer view of `drawerSide` for the bounds of the drawer controller view.
+    func visibleDrawerFrame(for drawerSide: MMDrawerSide, viewBounds: CGRect) -> CGRect {
+        var rect = viewBounds
+        rect.size.height -= statusBarBackgroundInset
+        switch drawerSide {
+        case .left:
+            rect.size.width = maximumLeftDrawerWidth
+        case .right:
+            rect.size.width = maximumRightDrawerWidth
+            rect.origin.x = viewBounds.width - rect.size.width
+        default:
+            return .null
+        }
+        return rect
+    }
+
+    /// Returns the maximum width of `drawerSide` for a container size, or nil to keep the current width.
+    /// The drawer controller calls this method during every size transition and applies a value greater than 0.
+    /// The default implementation returns nil, so the drawer widths do not change.
+    open func maximumDrawerWidth(for drawerSide: MMDrawerSide, containerSize: CGSize) -> CGFloat? {
+        nil
+    }
+
+    /// Cancels a pan in progress and resets the visual state of the open drawer. Overrides must call super.
     open func prepareDrawerForSizeTransition(to size: CGSize) {
         var gestureInProgress = false
-        for gesture in view.gestureRecognizers ?? [] {
-            if gesture.state == .changed {
-                gesture.isEnabled = false
-                gesture.isEnabled = true
-                gestureInProgress = true
-            }
-            if gestureInProgress {
-                resetDrawerVisualState(for: openSide)
-            }
+        for gesture in view.gestureRecognizers ?? [] where gesture.state == .changed {
+            gesture.isEnabled = false
+            gesture.isEnabled = true
+            gestureInProgress = true
+        }
+        if gestureInProgress {
+            resetDrawerVisualState(for: openSide)
         }
     }
 
@@ -986,7 +1068,7 @@ open class MMDrawerController: UIViewController {
         if let statusBarView = _dummyStatusBarView {
             return statusBarView
         }
-        let statusBarView = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: MMDrawerDefaults.statusBarHeight))
+        let statusBarView = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: statusBarBackgroundHeight))
         statusBarView.autoresizingMask = .flexibleWidth
         statusBarView.backgroundColor = statusBarViewBackgroundColor
         statusBarView.isHidden = !_showsStatusBarBackgroundView

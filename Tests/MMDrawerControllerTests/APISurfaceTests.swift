@@ -95,6 +95,9 @@ final class APISurfaceTests: XCTestCase {
         d.closeDrawer(animated: true, velocity: 840, animationOptions: .curveEaseInOut, completion: nil)
         d.open(.left, animated: true, velocity: 840, completion: nil)
         d.open(.left, animated: true, velocity: 840, animationOptions: .curveEaseInOut, completion: nil)
+        // Added in 1.1.0.
+        let width: CGFloat? = d.maximumDrawerWidth(for: .left, containerSize: CGSize(width: 390, height: 844))
+        _ = width
 
         // Category.
         _ = vc.mm_drawerController

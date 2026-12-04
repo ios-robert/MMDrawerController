@@ -69,7 +69,9 @@ open class MMDrawerVisualState: NSObject {
             guard let layer = sideDrawerViewController?.view.layer else { return }
             layer.anchorPoint = anchorPoint
             layer.shouldRasterize = true
-            layer.rasterizationScale = UIScreen.main.scale
+            // The scale of the display that shows the drawer controller; 0 until it has a trait environment.
+            let displayScale = drawerController?.traitCollection.displayScale ?? 0
+            layer.rasterizationScale = displayScale > 0 ? displayScale : layer.contentsScale
 
             var swingingDoorTransform = CATransform3DIdentity
             if percentVisible <= 1 {

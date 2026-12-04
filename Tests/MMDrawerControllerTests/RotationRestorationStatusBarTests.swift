@@ -101,10 +101,11 @@ final class StatusBarViewTests: XCTestCase {
         let window = HostWindow.show(d)
         d.statusBarViewBackgroundColor = .red
         d.showsStatusBarBackgroundView = true
+        let statusBarHeight = d.statusBarBackgroundHeight
 
-        XCTAssertEqual(d.childControllerContainerView.frame.minY, 20)
-        XCTAssertEqual(d.childControllerContainerView.frame.height, d.view.bounds.height - 20)
-        XCTAssertEqual(d.dummyStatusBarView.frame.height, 20)
+        XCTAssertEqual(d.childControllerContainerView.frame.minY, statusBarHeight)
+        XCTAssertEqual(d.childControllerContainerView.frame.height, d.view.bounds.height - statusBarHeight)
+        XCTAssertEqual(d.dummyStatusBarView.frame.height, statusBarHeight)
         XCTAssertFalse(d.dummyStatusBarView.isHidden)
         XCTAssertEqual(d.dummyStatusBarView.backgroundColor, .red)
 
@@ -120,7 +121,8 @@ final class StatusBarViewTests: XCTestCase {
         let window = HostWindow.show(d)
         d.showsStatusBarBackgroundView = true
         // Only the height is shortened; the origin stays at 0.
-        XCTAssertEqual(left.mm_visibleDrawerFrame, CGRect(x: 0, y: 0, width: 280, height: 844 - 20))
+        XCTAssertEqual(left.mm_visibleDrawerFrame,
+                       CGRect(x: 0, y: 0, width: 280, height: HostWindow.defaultSize.height - d.statusBarBackgroundHeight))
         _ = window
     }
 

@@ -66,8 +66,9 @@ enum MMDrawerDefaults {
     static let overshootLinearRangePercentage: CGFloat = 0.75
     /// Percentage of the drawer width the center may overshoot.
     static let overshootPercentage: CGFloat = 0.1
-    /// Fixed status bar height used by the status bar background view.
-    static let statusBarHeight: CGFloat = 20
+    /// Status bar height used by the status bar background view when the real height is not known
+    /// (no window scene and no top safe area inset).
+    static let fallbackStatusBarHeight: CGFloat = 20
 
     static let restorationLeftDrawerKey = "MMDrawerLeftDrawer"
     static let restorationRightDrawerKey = "MMDrawerRightDrawer"

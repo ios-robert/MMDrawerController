@@ -148,8 +148,38 @@ To enable a custom status bar, simple set `showsStatusBarBackgroundView` to `tru
 * `prepare(toPresentDrawer:animated:)`
 * `closeDrawer(animated:velocity:animationOptions:completion:)` and `open(_:animated:velocity:animationOptions:completion:)`
 * `prepareDrawerForSizeTransition(to:)` and `animateDrawerAlongsideSizeTransition(to:)`, which are called from `viewWillTransition(to:with:)`
+* `maximumDrawerWidth(for:containerSize:)`, which sets the drawer widths for a new size (see [Size Changes](#size-changes))
 
 Note that several methods assume and require you to call super, so be sure to follow that convention.
+
+---
+## Size Changes
+`maximumLeftDrawerWidth` and `maximumRightDrawerWidth` are fixed values. When the size of the drawer controller view changes (rotation, a foldable phone that folds or unfolds, iPad multitasking), the drawer widths stay the same. The center view and the drawers keep their place for the open side.
+
+If a drawer width depends on the container size, override `maximumDrawerWidth(for:containerSize:)`. The drawer controller calls it during every size transition, inside the transition animation, and applies a value greater than 0. Return `nil` to keep the current width. The default implementation returns `nil`.
+
+```swift
+final class FullWidthDrawerController: MMDrawerController {
+    override func maximumDrawerWidth(for drawerSide: MMDrawerSide, containerSize: CGSize) -> CGFloat? {
+        drawerSide == .left ? containerSize.width : nil
+    }
+}
+```
+
+You can also override `viewWillTransition(to:with:)`. Call super first, then set the width inside the alongside animation:
+
+```swift
+override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+    super.viewWillTransition(to: size, with: coordinator)
+    coordinator.animate(alongsideTransition: { _ in
+        self.maximumLeftDrawerWidth = size.width
+    }, completion: nil)
+}
+```
+
+`animationVelocity` is in points per second. When the drawer width changes, the open and close animations take a different time. To keep the same duration, set `animationVelocity` again from the new width, for example `animationVelocity = width / duration`.
+
+The status bar background view (`showsStatusBarBackgroundView`) uses the height of the status bar of the window scene, else the top safe area inset, else 20 points when the view is not in a window. The height is updated when the safe area changes.
 
 ---
 ## Bells and Whistles

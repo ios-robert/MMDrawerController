@@ -25,21 +25,10 @@ extension UIViewController {
         let navigation = navigationController
         if let leftDrawer = drawerController.leftDrawerViewController,
            self === leftDrawer || (navigation != nil && navigation === leftDrawer) {
-            var rect = drawerController.view.bounds
-            rect.size.width = drawerController.maximumLeftDrawerWidth
-            if drawerController.showsStatusBarBackgroundView {
-                rect.size.height -= MMDrawerDefaults.statusBarHeight
-            }
-            return rect
+            return drawerController.visibleDrawerFrame(for: .left, viewBounds: drawerController.view.bounds)
         } else if let rightDrawer = drawerController.rightDrawerViewController,
                   self === rightDrawer || (navigation != nil && navigation === rightDrawer) {
-            var rect = drawerController.view.bounds
-            rect.size.width = drawerController.maximumRightDrawerWidth
-            rect.origin.x = drawerController.view.bounds.width - rect.size.width
-            if drawerController.showsStatusBarBackgroundView {
-                rect.size.height -= MMDrawerDefaults.statusBarHeight
-            }
-            return rect
+            return drawerController.visibleDrawerFrame(for: .right, viewBounds: drawerController.view.bounds)
         } else {
             return .null
         }
